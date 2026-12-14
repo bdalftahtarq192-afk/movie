@@ -1,25 +1,42 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>فيلم - موقعي</title>
+<title>موقع فيلم - شاهد أفلامك</title>
 <style>
-body{background:#111;color:#fff;font-family:Arial;text-align:center;padding:20px}
-h1{color:#ffcc00}
-.box{background:#222;padding:20px;border-radius:15px;margin:15px}
-button{background:#ffcc00;border:none;padding:12px 25px;border-radius:10px;font-size:18px}
+body{background:#111;color:#fff;font-family:Arial;text-align:center;padding:20px;margin:0}
+h1{color:#ffcc00;font-size:32px}
+input{width:90%;max-width:400px;padding:12px;border-radius:10px;border:none;font-size:16px;margin:15px 0}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}
+.card{background:#222;padding:10px;border-radius:15px;width:160px}
+.card img{width:100%;height:220px;object-fit:cover;border-radius:10px}
+.card h3{font-size:16px;margin:10px 0 5px}
+.card p{color:#aaa;font-size:13px}
+.card button{background:#ffcc00;border:none;padding:8px 15px;border-radius:8px;font-weight:bold;width:100%}
 </style>
 </head>
 <body>
 <h1>🎬 موقع فيلم</h1>
 <p>أهلاً بيك في موقعي الجديد</p>
-<div class="box">
-<h2>فيلم اليوم</h2>
-<p>هنا هنحط الأفلام قريب</p>
-<button>شاهد الآن</button>
-</div>
+<input type="text" id="search" placeholder="ابحث عن فيلم..." onkeyup="searchMovie()">
+<div class="grid" id="movies"></div>
+<script>
+let films=[
+{name:"فيلم اليوم",year:"2026",img:"https://via.placeholder.com/300x400?text=Film"},
+{name:"أكشن",year:"2025",img:"https://via.placeholder.com/300x400?text=Action"},
+{name:"كوميدي",year:"2024",img:"https://via.placeholder.com/300x400?text=Comedy"},
+{name:"دراما",year:"2023",img:"https://via.placeholder.com/300x400?text=Drama"}
+];
+function show(list){
+document.getElementById("movies").innerHTML=list.map(f=>`<div class="card"><img src="${f.img}"><h3>${f.name}</h3><p>${f.year}</p><button>مشاهدة</button></div>`).join("");
+}
+function searchMovie(){
+let q=document.getElementById("search").value;
+show(films.filter(f=>f.name.includes(q)));
+}
+show(films);
+</script>
 </body>
 </html>
